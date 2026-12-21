@@ -2,7 +2,7 @@
 
 ChuniSupportのプレイ記録を使って、Discordサーバー内の登録メンバーで楽曲・譜面ごとのスコアを比較するBotです。
 
-**セルフホスト用のソースコードです。作者による常設Botの提供はありません。** 利用する方は、自分のDiscord BotとChuniSupport APIトークンを用意し、ホスティングサービス・VPS・自宅PCなどで起動してください。ホスティング環境の準備、費用、稼働管理は各自でお願いします。
+**セルフホスト用のソースコードです。作者による常設Botの提供はありません。** 利用する方は、自分のDiscord BotとChuniSupport APIトークンを用意し、ホスティングサービス・VPS・自宅PCなどで起動してください。ホスティング環境の準備、費用、稼働管理は各自でお願いします。おすすめのデプロイ先はSilly Developmentです。
 
 ## できること
 
@@ -26,7 +26,6 @@ ChuniSupportのプレイ記録を使って、Discordサーバー内の登録メ�
 - Discord Botトークンと、Botを導入できるDiscordサーバー
 - ChuniSupportの `read` 権限APIトークン
 - Pythonプロセスを継続して動かせる環境と、SQLiteファイルを書き込める保存先
-- DiscordおよびChuniSupportへのインターネット接続
 
 ChuniSupportのAPIトークンはBot運用者が用意します。参加者がそれぞれトークンをBotに渡す必要はありません。
 
@@ -91,7 +90,7 @@ Discordで `/register` に自分のChuniSupportユーザー名（CHUNITHMのプ�
 
 ## ホスティングする場合
 
-サービスやプランを選ぶ際は、Python 3.11以上の常駐プロセスと永続ストレージが使えることを確認してください。GitHubにアップロードするだけではBotは起動しません。
+サービスやプランを選ぶ際は、Python 3.11以上の常駐プロセスと永続ストレージが使えることを確認してください。
 
 | 設定項目 | 値・設定内容 |
 | --- | --- |
@@ -109,12 +108,11 @@ Discordで `/register` に自分のChuniSupportユーザー名（CHUNITHMのプ�
 
 ## データと利用上の注意
 
-- 登録は自己申告です。本人確認は行わないため、信頼できるメンバーがいるサーバーでの利用を想定しています。
+- ユーザー登録時に本人確認は行わないため、信頼できるメンバーがいるサーバーでの利用を想定しています。
 - 非公開プロフィールは、運用者のAPIトークンに参照権限がなければ取得できません。参加者には公開範囲を確認してもらってください。[公開範囲と認証](https://docs.chunisupport.net/api/#認証)
 - SQLiteにはDiscordサーバーID・DiscordユーザーID・ChuniSupportユーザー名の対応を保存します。登録DBやそのバックアップを公開しないでください。
 - 取得したプレイヤー情報と譜面スコアの一部はメモリに20分間キャッシュします。ChuniSupport上の更新がすぐにランキングへ反映されない場合があります。
 - Bot内でAPI呼び出しを15分あたり120回に制限しています。API側の制限はトークンの権限によって異なります。同じトークンを他のアプリでも使う場合は、合計の利用量に注意してください。[APIのレート制限](https://docs.chunisupport.net/api/#レートリミット)
-- 一部のユーザーの記録を取得できなかった場合は、取得できた範囲の暫定順位とエラーの説明を表示します。
 - ChuniSupport APIは無料・非営利用途に限られます。有料機能・広告付きサービス・取得データの販売などには利用できません。運用前に[APIの利用条件](https://docs.chunisupport.net/api/)と[利用規約](https://docs.chunisupport.net/legal/terms/)を確認してください。
 
 ## 開発・テスト
@@ -133,11 +131,3 @@ python -m unittest discover -s tests -v
 | `.env.example` | 設定の見本。実際のトークンは含めない |
 | `tests/test_core.py` | ランキング処理の単体テスト |
 
-`.env`、`token-*.txt`、登録DB、仮想環境、キャッシュは `.gitignore` でGit管理から除外しています。
-
-## 参考資料
-
-- [ChuniSupport API](https://docs.chunisupport.net/api/)
-- [プレイヤー情報・プレイ記録](https://docs.chunisupport.net/api/users/)
-- [楽曲・譜面データ](https://docs.chunisupport.net/api/songs/)
-- [discord.py ドキュメント](https://discordpy.readthedocs.io/en/stable/)

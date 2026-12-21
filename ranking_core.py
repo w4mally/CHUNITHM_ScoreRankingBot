@@ -1,4 +1,3 @@
-"""Pure helpers for ChuniSupport chart lookup and ranking."""
 from __future__ import annotations
 
 from typing import Any

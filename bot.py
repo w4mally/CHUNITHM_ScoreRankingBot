@@ -1,7 +1,3 @@
-"""Discord guild-local song-score leaderboard powered by ChuniSupport.
-
-Requires Python 3.11+ and the packages listed in requirements.txt.
-"""
 from __future__ import annotations
 
 import asyncio
